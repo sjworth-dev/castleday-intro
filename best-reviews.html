@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CastleDay — Best Reviews</title>
+<style>
+  :root {
+    --ink: #1a1614;
+    --paper: #faf7f2;
+    --accent: #8b3a1f;
+    --accent-soft: #d4a574;
+    --muted: #6b5d54;
+    --rule: #d9cfc2;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    line-height: 1.55;
+  }
+  header {
+    padding: 64px 32px 32px;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+    background: linear-gradient(180deg, #f0e7d8 0%, var(--paper) 100%);
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+  header .subtitle {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 17px;
+    margin: 0;
+  }
+  header .stats {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  }
+  .stat .num {
+    display: block;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .stat .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 32px 80px; }
+  section { margin-bottom: 56px; }
+  h2 {
+    font-size: 28px;
+    font-weight: 400;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 8px;
+    margin: 0 0 8px;
+  }
+  .section-intro {
+    color: var(--muted);
+    font-style: italic;
+    margin: 0 0 24px;
+    font-size: 15px;
+  }
+  .review {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent-soft);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .review.standout { border-left-color: var(--accent); }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+  }
+  .property {
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.3px;
+  }
+  .date { color: var(--muted); }
+  .stars { color: var(--accent-soft); letter-spacing: 2px; }
+  .pullquote {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-style: italic;
+    margin: 0 0 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--accent-soft);
+  }
+  .pullquote::before { content: '"'; }
+  .pullquote::after { content: '"'; }
+  .body-text {
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: #2a2420;
+  }
+  .why {
+    background: #fdf6ec;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: #5a4434;
+  }
+  .why strong {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 11px;
+    color: var(--accent);
+    margin-right: 6px;
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .tag {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    background: #f0e7d8;
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 0.3px;
+  }
+  footer {
+    text-align: center;
+    padding: 32px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--rule);
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  }
+  .ranked {
+    counter-reset: rank;
+  }
+  .ranked .review {
+    position: relative;
+    padding-left: 88px;
+    counter-increment: rank;
+  }
+  .ranked .review::before {
+    content: counter(rank);
+    position: absolute;
+    left: 20px;
+    top: 22px;
+    font-family: Georgia, serif;
+    font-size: 52px;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+    opacity: 0.85;
+  }
+  .ranked .review:nth-child(-n+3)::before {
+    color: var(--accent);
+    opacity: 1;
+  }
+  .ranked .review:nth-child(-n+3) {
+    border-left-color: var(--accent);
+  }
+  .rank-label {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  @media (max-width: 600px) {
+    .ranked .review { padding-left: 64px; }
+    .ranked .review::before { font-size: 38px; left: 16px; top: 20px; }
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 32px; }
+    header .stats { gap: 24px; }
+    main { padding: 32px 20px; }
+    .review { padding: 20px; }
+    .pullquote { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CastleDay — The Best Reviews</h1>
+  <p class="subtitle">Curated from 99 guest reviews across Villas A, B, and C</p>
+  <div class="stats">
+    <div class="stat"><span class="num">99</span><span class="label">Total Reviews</span></div>
+    <div class="stat"><span class="num">97</span><span class="label">5-Star</span></div>
+    <div class="stat"><span class="num">4.98</span><span class="label">Avg Rating</span></div>
+  </div>
+</header>
+
+<main>
+
+<section class="ranked">
+  <h2>The Top 10, Ranked</h2>
+  <p class="section-intro">Scored on: recommendation strength, specificity (group size, use case, named amenities), how well the review counters a buyer objection, and how quotable the lead line is. Top 3 highlighted.</p>
+
+  <div class="review standout">
+    <div class="rank-label">Strongest overall · uses imperative close</div>
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Jul 30, 2025 · 15-person family reunion</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">If you're considering this property for a large gathering of any type, stop considering and just book. 10/10!</p>
+    <p class="body-text">We had a family reunion with 15 people and the villa was amazing. The space is definitely big enough to hold more people so we had a ton of space to congregate and play games, eat food, have fun, and relax. We took full advantage of every space in the home and we weren't disappointed by anything. The weather was bit inconsistent on the day of our arrival so we connected with the CastleDay hosts to see if we could do an early check in and they were able to accommodate our request which we absolutely appreciated. The quick response time of our hosts was much appreciated and while we didn't need much once we were in the villa, I know that they would have been quick to respond if we did. The security team on site also gave us a sense of peace. This is a beautiful property and is very close to the French Quarter, Bourbon St, and many other areas that tourists would want to get to. <strong>If you're considering this property for a large gathering of any type, stop considering and just book. 10/10!</strong></p>
+    <div class="why"><strong>Why #1</strong> Most quotable single line in the entire dataset. Imperative voice ("stop considering and just book"), explicit 10/10 score, names the exact use case (large gatherings), and the body of the review reinforces it with concrete proof on space, early check-in, security, and proximity to the French Quarter. This is the headline quote for any ad or landing page.</div>
+  </div>
+
+  <div class="review standout">
+    <div class="rank-label">Best service story · highest emotional pull</div>
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Mar 6, 2026 · 20-person wedding</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">We'd give this 10/5 stars if we could.</p>
+    <p class="body-text">We brought 20 people here for our wedding and CastleDay exceeded every expectation! The property is made for a big group. Gorgeous rooms, cool local decor, and a double fridge that was an absolute lifesaver. The outdoor space is spectacular: we hosted a crawfish boil at the communal tables, grilled by the pool, shot hoops, and ended every night in the hot tub. The morning after the wedding, the whole group just lounged poolside to recover in the sun. One of my favorite memories from the whole trip.</p>
+    <p class="body-text">The team is also just genuinely good people: responsive within a half hour throughout all my pre-, mid-, and post-stay questions, sent maintenance first thing when a door had an issue, and even mailed a package to me in NYC after we'd left.</p>
+    <p class="body-text">Only note: it's a quick Uber ride to the Quarter, but pickups can take a bit longer. Totally manageable; just order cars a little early.</p>
+    <p class="body-text"><strong>For any large group event, I'd book this again without thinking twice.</strong></p>
+    <div class="why"><strong>Why #2</strong> "10/5 stars" is a screenshot-worthy phrase. But the kicker is the body: crawfish boil at communal tables, half-hour response time, package mailed to NYC after departure. A wedding is the highest-stakes use case, and the review validates the property at that level with vivid sensory detail (grilling by the pool, hot tub every night, lounging poolside the morning after).</div>
+  </div>
+
+  <div class="review standout">
+    <div class="rank-label">Best for large-group conversion · names the host</div>
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Jun 24, 2025 · 25 guests from across the US</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">Thank you Max and The castle Day team. If I ever find myself back in NOLA I would definitely stay here if given the chance!</p>
+    <p class="body-text">I had a total of 25 people come from across the US and the team at Castle Day were amazing! They were flexible with check in to accommodate a range of travel times and were super responsive with any questions that came up.</p>
+    <p class="body-text">The amenities were great for the humidity and the space itself was great for a large group. No one felt cramped and everyone had more than enough space to relax outside of their rooms.</p>
+    <p class="body-text">The area is more residential but with several places with live music that are walking distance that me and my friends took advantage of. There was also a security guard there when we returned later at night which made us feel comfortable and safe. It's about a 10 minute drive from the French quarter and we didn't have any issues getting Ubers for 25.</p>
+    <p class="body-text">Also, the Castle Day team made it as easy as possible for a smooth stay from start to finish! <strong>If I ever find myself back in NOLA I would definitely stay here if given the chance!</strong> Thank you Max and The castle Day team 😊</p>
+    <div class="why"><strong>Why #3</strong> 25-guest groups are skeptical buyers — they need to be reassured on logistics. This review answers every concern they have, in their language: flexible check-in across multiple flight times, Ubers for 25 working fine, security guard at night, 10 min to French Quarter. Naming Max signals authenticity (you can't fake that in a fake review).</div>
+  </div>
+
+  <div class="review">
+    <div class="rank-label">Best concrete hospitality proof</div>
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Nov 18, 2025</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">Our flight got canceled on Monday, and they were incredibly kind and understanding. They allowed us to extend our stay for a small fee.</p>
+    <p class="body-text">⭐️⭐️⭐️⭐️⭐️ 5/5 — The PERFECT Stay in New Orleans!</p>
+    <p class="body-text">I stayed at this Airbnb for three days, and let me just say… this house was AMAZING. Beautiful, spacious, and super clean — even cleaner than most hotels I've stayed in! Everything looked exactly like the photos (honestly, even better in person), and it felt like home the entire time.</p>
+    <p class="body-text"><strong>What really made this stay special was the host. Our flight got canceled on Monday, and they were incredibly kind and understanding. They allowed us to extend our stay for a small fee, which we truly appreciated.</strong> That type of hospitality and flexibility is rare, and it made a stressful situation so much easier.</p>
+    <p class="body-text">If you're coming to New Orleans, THIS is the place to stay. Beautiful home, peaceful vibes, amazing location, and a host who truly goes above and beyond. I would absolutely book here again!</p>
+    <div class="why"><strong>Why #4</strong> Specific service stories beat generic "great host!" praise every time. A flight cancellation → extended stay is the exact scenario a worried traveler imagines themselves in. Pair this quote with #2 (package mailed to NYC) to make a one-two punch about how the team handles edge cases.</div>
+  </div>
+
+  <div class="review">
+    <div class="rank-label">Best operational detail · service-level proof</div>
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Mar 23, 2026 · group of 23</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">There is a building at the entrance that is staffed 24/7 and you can get extra towels, TP, paper towels, etc.</p>
+    <p class="body-text">We stayed here with a group of 23 and it was the perfect space for our group. It was an easy drive to the French Quarter. The outdoor spaces were great and we made good use of the pool and hot tub. Inside was spacious with more than enough room for our group. There was plenty of seating for everyone with both indoor and outdoor tables. The sliding glass doors opened up to create an extension of the dining room. The place is located in a mixed neighborhood with both industrial buildings and homes. It was completely fenced and gated which made us feel secure. <strong>Also, there is a building at the entrance that is staffed 24/7 and you can get extra towels, TP, paper towels, etc.</strong> The host quickly responded when we had questions. Overall a great stay!</p>
+    <div class="why"><strong>Why #5</strong> Only a real guest writes this sentence. The 24/7 staffed building is a feature you'd never believe in marketing copy but completely believe coming from a recent visitor. It also subtly answers the "is the neighborhood safe?" question without ever using that word.</div>
+  </div>
+
+  <div class="review">
+    <div class="rank-label">Best aesthetic-focused review</div>
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Mar 17, 2025 · group of 16</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">A stunning, modern space… beautifully decorated with vibrant colors that instantly uplifted our mood. This is a hidden Gem.</p>
+    <p class="body-text">I recently stayed at this incredible Airbnb that was perfect for our group of 16, and I can honestly say it exceeded all of our expectations! From the moment we arrived, we were greeted by <strong>a stunning, modern space that was not only spacious but also beautifully decorated with vibrant colors that instantly uplifted our mood.</strong></p>
+    <p class="body-text">The layout of the house is fantastic, with plenty of room for everyone to spread out and enjoy their own space. The open-concept living area was perfect for gathering together, and the modern decor made it feel both stylish and inviting. The attention to detail in the design was impressive, with unique artwork and elegant furnishings that created a welcoming ambiance.</p>
+    <p class="body-text">One of the highlights of our stay was the pool area. It was an absolute oasis! The shimmering water was perfect for relaxing after a long day of exploring, and the surrounding lounge chairs made for the perfect spot to soak up the sun. We spent countless hours by the pools. <strong>This is a hidden Gem.</strong></p>
+    <div class="why"><strong>Why #6</strong> Most reviews focus on logistics (space, location, amenities). This one focuses on how the property feels. Useful for guests choosing on vibe — bachelor parties, milestone trips, design-conscious bookers. "Hidden gem" framing also helps positioning vs. cookie-cutter rentals.</div>
+  </div>
+
+  <div class="review">
+    <div class="rank-label">Best max-capacity proof</div>
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Feb 9, 2025 · all 12 bedrooms occupied</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">We had guests in all 12 bedrooms but never felt too crowded.</p>
+    <p class="body-text">CastleDay is an amazing oasis near the heart of New Orleans that offers a space that is great for large groups and events. <strong>We had guests in all 12 bedrooms but never felt too crowded.</strong> The yard was peaceful and serene and we loved the pool and hottub and grill. <strong>We had a chef for our group who absolutely loved the kitchen and space it had.</strong> It was extremely easy for guests to get with a little guidance and we were within a short distance from shopping and eating. The CD team was responsive throughout the whole time of our visit and was just a text or call away if we needed anything. I look forward to booking there again.</p>
+    <div class="why"><strong>Why #7</strong> The #1 fear booking a 12-BR villa: "will it actually fit 24 people without feeling like a dorm?" This answers it directly. Bonus: the private chef mention positions the property as event-grade, not just sleep-grade.</div>
+  </div>
+
+  <div class="review">
+    <div class="rank-label">Best multi-villa / compound proof</div>
+    <div class="meta">
+      <span class="property">Villa C · Florentine</span>
+      <span class="date">Apr 15, 2025 · 45-person school trip · 2 villas</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">You will not regret staying here!</p>
+    <p class="body-text"><strong>You will not regret staying here!</strong> We rented 2/3 CastleDay villas right next to each other for a school trip, and we had a fabulous time. First off, the host was extremely responsive and accommodating — given we had 45 people with all different flights, they offered us bag storage and late checkout at no additional charge. It made a huge difference in convenience for us!</p>
+    <p class="body-text">The villas themselves are amazing — they sleep 24 people each comfortably, the pool & jacuzzis had temperature control, two fridges in each kitchen, and everything felt brand new. We could have spent the whole weekend just lounging at home.</p>
+    <p class="body-text">Location wise, the neighborhood felt a bit unsafe in certain places, however there is security on the premises and it's a 10 min uber to French Quarter, so very convenient to get around. I would say the only downside is that Villa C is right next to a train track, so that got loud at night, but with earplugs it's not too bad. Villa B you couldn't hear it.</p>
+    <div class="why"><strong>Why #8</strong> The only review that demonstrates the multi-villa compound use case. If someone is considering booking two or all three villas together (corporate retreats, big weddings, conferences), this is the proof point. Free bag storage + late checkout for 45 people is the kind of detail competitors can't match.</div>
+  </div>
+
+  <div class="review">
+    <div class="rank-label">Best credibility-builder · honest about train</div>
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Mar 24, 2026 · joint bach/bachelorette, 23 guests</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">If you have a large group and want to stay somewhere comfortable and luxurious, this is the spot! We would book here again in a heartbeat.</p>
+    <p class="body-text">My fiancée and I chose CastleDay to house 23 guests for our joint bachelor/bachelorette party in New Orleans. Villa A was perfect, clearly designed for events with lots of guests. It was easy to get in and out of, and exceptionally clean. The guests really enjoyed the pool and hot tub, and we loved that there were spaces large enough to accommodate everyone. The hosts were very responsive when we had questions during our stay. They were also flexible about our checkout time, and let us leave our luggage at the Airbnb both before check in and after checkout.</p>
+    <p class="body-text">There is a train nearby which was a bit loud during the night, but not a huge deal (some guests woke up, some didn't). The neighborhood has some bars/restaurants that you can walk to — we loved brunch at Elizabeth's, and drinks at Bacchanal and Parleaux. <strong>If you have a large group and want to stay somewhere comfortable and luxurious, this is the spot! We would book here again in a heartbeat.</strong></p>
+    <div class="why"><strong>Why #9</strong> Counterintuitive but critical: a 5-star review that mentions real downsides (train noise, some guests woke up) is more persuasive than a flawless one. Names actual local spots — Elizabeth's, Bacchanal, Parleaux — which a skeptic can verify. This is the review that makes the rest of the lineup believable.</div>
+  </div>
+
+  <div class="review">
+    <div class="rank-label">Best photo-accuracy answer</div>
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Mar 7, 2025</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">Phenomenal listing! The pictures are EXACTLY what it looks like in real life, and it is absolutely beautiful.</p>
+    <p class="body-text"><strong>Phenomenal listing! The pictures are EXACTLY what it looks like in real life, and it is absolutely beautiful.</strong> Easy to get into, easy to find once you know what you're looking for, and it was phenomenal inside and out. Perfect amount of space for a large group where you are not crowded on top of each other but also able to gather around the table or on the couches and chat. Will 100% be staying here again if we come back to NOLA next year, it was an amazing experience! Made our trip so unique.</p>
+    <div class="why"><strong>Why #10</strong> "Do the photos lie?" is one of the top three questions every Airbnb shopper asks silently. Short, declarative answer in all caps. Best deployed near the photo carousel on the listing page or in retargeting ads.</div>
+  </div>
+</section>
+
+<section>
+  <h2>The "Just Book It" Closers</h2>
+  <p class="section-intro">Reviews that end with an explicit, quotable recommendation. Best for headline pull-quotes and ad copy.</p>
+
+  <div class="review standout">
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Jul 30, 2025 · 15-person family reunion</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">If you're considering this property for a large gathering of any type, stop considering and just book. 10/10!</p>
+    <p class="body-text">We had a family reunion with 15 people and the villa was amazing. The space is definitely big enough to hold more people so we had a ton of space to congregate and play games, eat food, have fun, and relax. We took full advantage of every space in the home and we weren't disappointed by anything. The weather was bit inconsistent on the day of our arrival so we connected with the CastleDay hosts to see if we could do an early check in and they were able to accommodate our request which we absolutely appreciated. The quick response time of our hosts was much appreciated and while we didn't need much once we were in the villa, I know that they would have been quick to respond if we did. The security team on site also gave us a sense of peace. This is a beautiful property and is very close to the French Quarter, Bourbon St, and many other areas that tourists would want to get to. <strong>If you're considering this property for a large gathering of any type, stop considering and just book. 10/10!</strong></p>
+    <div class="why"><strong>Why it works</strong> Imperative closer ("stop considering and just book"), specific group size, and concrete praise for early check-in flexibility and on-site security. Hits the three doubts large groups have: space, location, safety.</div>
+    <div class="tags"><span class="tag">large group</span><span class="tag">family</span><span class="tag">10/10</span><span class="tag">all 5s</span></div>
+  </div>
+
+  <div class="review standout">
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Mar 6, 2026 · 20-person wedding</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">We'd give this 10/5 stars if we could.</p>
+    <p class="body-text">We brought 20 people here for our wedding and CastleDay exceeded every expectation! The property is made for a big group. Gorgeous rooms, cool local decor, and a double fridge that was an absolute lifesaver. The outdoor space is spectacular: we hosted a crawfish boil at the communal tables, grilled by the pool, shot hoops, and ended every night in the hot tub. The morning after the wedding, the whole group just lounged poolside to recover in the sun. One of my favorite memories from the whole trip.</p>
+    <p class="body-text">The team is also just genuinely good people: responsive within a half hour throughout all my pre-, mid-, and post-stay questions, sent maintenance first thing when a door had an issue, and even mailed a package to me in NYC after we'd left.</p>
+    <p class="body-text">Only note: it's a quick Uber ride to the Quarter, but pickups can take a bit longer. Totally manageable; just order cars a little early.</p>
+    <p class="body-text"><strong>For any large group event, I'd book this again without thinking twice.</strong></p>
+    <div class="why"><strong>Why it works</strong> Wedding use-case, "10/5 stars" line is screenshot-worthy, and the package-mailed-to-NYC detail is hospitality gold. Honest "only note" about Uber pickup times reads as credible rather than promotional.</div>
+    <div class="tags"><span class="tag">wedding</span><span class="tag">hospitality</span><span class="tag">crawfish boil</span><span class="tag">10/5</span></div>
+  </div>
+
+  <div class="review standout">
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Nov 18, 2025</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">If you're coming to New Orleans, THIS is the place to stay.</p>
+    <p class="body-text">⭐️⭐️⭐️⭐️⭐️ 5/5 — The PERFECT Stay in New Orleans!</p>
+    <p class="body-text">I stayed at this Airbnb for three days, and let me just say… this house was AMAZING. Beautiful, spacious, and super clean — even cleaner than most hotels I've stayed in! Everything looked exactly like the photos (honestly, even better in person), and it felt like home the entire time.</p>
+    <p class="body-text">What really made this stay special was the host. Our flight got canceled on Monday, and they were incredibly kind and understanding. They allowed us to extend our stay for a small fee, which we truly appreciated. That type of hospitality and flexibility is rare, and it made a stressful situation so much easier.</p>
+    <p class="body-text"><strong>If you're coming to New Orleans, THIS is the place to stay.</strong> Beautiful home, peaceful vibes, amazing location, and a host who truly goes above and beyond. I would absolutely book here again!</p>
+    <div class="why"><strong>Why it works</strong> Concrete service story (flight cancellation → extended stay) does more work than any "great host" platitude. Also tackles the "are the photos accurate?" objection directly.</div>
+    <div class="tags"><span class="tag">host story</span><span class="tag">flexibility</span><span class="tag">cleaner than hotels</span></div>
+  </div>
+
+  <div class="review">
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Mar 7, 2025</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">Phenomenal listing! The pictures are EXACTLY what it looks like in real life.</p>
+    <p class="body-text"><strong>Phenomenal listing! The pictures are EXACTLY what it looks like in real life, and it is absolutely beautiful.</strong> Easy to get into, easy to find once you know what you're looking for, and it was phenomenal inside and out. Perfect amount of space for a large group where you are not crowded on top of each other but also able to gather around the table or on the couches and chat. Will 100% be staying here again if we come back to NOLA next year, it was an amazing experience! Made our trip so unique.</p>
+    <div class="why"><strong>Why it works</strong> Directly disarms the #1 Airbnb buyer fear: "do the photos lie?" Short, clean, screenshot-friendly.</div>
+    <div class="tags"><span class="tag">photo accuracy</span><span class="tag">repeat visit</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>The Rich, Detailed Reviews</h2>
+  <p class="section-intro">Longer-form reviews that build trust through specific detail. Best for the listing page body and trust-building landing pages.</p>
+
+  <div class="review standout">
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Jun 24, 2025 · 25 guests from across the US</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">If I ever find myself back in NOLA I would definitely stay here if given the chance! Thank you Max and The castle Day team.</p>
+    <p class="body-text">I had a total of 25 people come from across the US and the team at Castle Day were amazing! They were flexible with check in to accommodate a range of travel times and were super responsive with any questions that came up.</p>
+    <p class="body-text">The amenities were great for the humidity and the space itself was great for a large group. No one felt cramped and everyone had more than enough space to relax outside of their rooms.</p>
+    <p class="body-text">The area is more residential but with several places with live music that are walking distance that me and my friends took advantage of. There was also a security guard there when we returned later at night which made us feel comfortable and safe. It's about a 10 minute drive from the French quarter and we didn't have any issues getting Ubers for 25.</p>
+    <p class="body-text">Also, the Castle Day team made it as easy as possible for a smooth stay from start to finish! <strong>If I ever find myself back in NOLA I would definitely stay here if given the chance!</strong> Thank you Max and The castle Day team 😊</p>
+    <div class="why"><strong>Why it works</strong> Names a team member (Max), volunteers solutions to the two biggest objections ("Ubers for 25" + safety at night), and demonstrates scale (25 people across multiple flights). Detail signals authenticity.</div>
+    <div class="tags"><span class="tag">25 guests</span><span class="tag">names the host</span><span class="tag">safety</span><span class="tag">logistics</span></div>
+  </div>
+
+  <div class="review standout">
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Mar 23, 2026 · group of 23</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">There is a building at the entrance that is staffed 24/7 and you can get extra towels, TP, paper towels, etc.</p>
+    <p class="body-text">We stayed here with a group of 23 and it was the perfect space for our group. It was an easy drive to the French Quarter. The outdoor spaces were great and we made good use of the pool and hot tub. Inside was spacious with more than enough room for our group. There was plenty of seating for everyone with both indoor and outdoor tables. The sliding glass doors opened up to create an extension of the dining room. The place is located in a mixed neighborhood with both industrial buildings and homes. It was completely fenced and gated which made us feel secure. <strong>Also, there is a building at the entrance that is staffed 24/7 and you can get extra towels, TP, paper towels, etc.</strong> The host quickly responded when we had questions. Overall a great stay!</p>
+    <div class="why"><strong>Why it works</strong> The 24/7 staffed building detail is the kind of thing only a real guest would mention — it's tangible proof of service that's hard to convey in marketing copy. Also handles the "mixed neighborhood" concern matter-of-factly.</div>
+    <div class="tags"><span class="tag">24/7 staffed</span><span class="tag">large group</span><span class="tag">credible</span></div>
+  </div>
+
+  <div class="review standout">
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Feb 9, 2025 · all 12 bedrooms occupied</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">CastleDay is an amazing oasis near the heart of New Orleans that offers a space that is great for large groups and events.</p>
+    <p class="body-text"><strong>CastleDay is an amazing oasis near the heart of New Orleans that offers a space that is great for large groups and events.</strong> We had guests in all 12 bedrooms but never felt too crowded. The yard was peaceful and serene and we loved the pool and hottub and grill. We had a chef for our group who absolutely loved the kitchen and space it had. It was extremely easy for guests to get with a little guidance and we were within a short distance from shopping and eating. The CD team was responsive throughout the whole time of our visit and was just a text or call away if we needed anything. I look forward to booking there again.</p>
+    <div class="why"><strong>Why it works</strong> Proves the property can absorb maximum capacity without feeling crowded — the single most important question for a 12-BR rental. Chef detail signals it's used for serious entertaining.</div>
+    <div class="tags"><span class="tag">max capacity</span><span class="tag">private chef</span><span class="tag">oasis</span></div>
+  </div>
+
+  <div class="review">
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Mar 17, 2025 · group of 16</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">This is a hidden Gem.</p>
+    <p class="body-text">I recently stayed at this incredible Airbnb that was perfect for our group of 16, and I can honestly say it exceeded all of our expectations! From the moment we arrived, we were greeted by a stunning, modern space that was not only spacious but also beautifully decorated with vibrant colors that instantly uplifted our mood.</p>
+    <p class="body-text">The layout of the house is fantastic, with plenty of room for everyone to spread out and enjoy their own space. The open-concept living area was perfect for gathering together, and the modern decor made it feel both stylish and inviting. The attention to detail in the design was impressive, with unique artwork and elegant furnishings that created a welcoming ambiance.</p>
+    <p class="body-text">One of the highlights of our stay was the pool area. It was an absolute oasis! The shimmering water was perfect for relaxing after a long day of exploring, and the surrounding lounge chairs made for the perfect spot to soak up the sun. We spent countless hours by the pools. <strong>This is a hidden Gem.</strong></p>
+    <div class="why"><strong>Why it works</strong> Aesthetic-focused — covers the design and decor angle that other reviews don't. Useful for guests choosing on vibe vs. logistics.</div>
+    <div class="tags"><span class="tag">aesthetic</span><span class="tag">pool</span><span class="tag">design</span></div>
+  </div>
+
+  <div class="review">
+    <div class="meta">
+      <span class="property">Villa C · Florentine</span>
+      <span class="date">Apr 15, 2025 · 45-person school trip, 2 villas</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">You will not regret staying here!</p>
+    <p class="body-text"><strong>You will not regret staying here!</strong> We rented 2/3 CastleDay villas right next to each other for a school trip, and we had a fabulous time. First off, the host was extremely responsive and accommodating — given we had 45 people with all different flights, they offered us bag storage and late checkout at no additional charge. It made a huge difference in convenience for us!</p>
+    <p class="body-text">The villas themselves are amazing — they sleep 24 people each comfortably, the pool & jacuzzis had temperature control, two fridges in each kitchen, and everything felt brand new. We could have spent the whole weekend just lounging at home.</p>
+    <p class="body-text">Location wise, the neighborhood felt a bit unsafe in certain places, however there is security on the premises and it's a 10 min uber to French Quarter, so very convenient to get around. I would say the only downside is that Villa C is right next to a train track, so that got loud at night, but with earplugs it's not too bad. Villa B you couldn't hear it.</p>
+    <div class="why"><strong>Why it works</strong> Only review that proves the multi-villa compound use case (45 people, 2 villas). The honest train comment (and noting Villa B is quieter) reads as helpful rather than negative.</div>
+    <div class="tags"><span class="tag">multi-villa</span><span class="tag">45 guests</span><span class="tag">school trip</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Best by Villa</h2>
+  <p class="section-intro">If you want one perfect quote per villa for a side-by-side comparison page.</p>
+
+  <div class="review">
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Mar 17, 2025</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">Perfect for our group of 16, and I can honestly say it exceeded all of our expectations!</p>
+    <p class="body-text">I recently stayed at this incredible Airbnb that was <strong>perfect for our group of 16, and I can honestly say it exceeded all of our expectations!</strong> From the moment we arrived, we were greeted by a stunning, modern space that was not only spacious but also beautifully decorated with vibrant colors that instantly uplifted our mood.</p>
+    <p class="body-text">The layout of the house is fantastic, with plenty of room for everyone to spread out and enjoy their own space. The open-concept living area was perfect for gathering together, and the modern decor made it feel both stylish and inviting. The attention to detail in the design was impressive, with unique artwork and elegant furnishings that created a welcoming ambiance.</p>
+    <p class="body-text">One of the highlights of our stay was the pool area. It was an absolute oasis! The shimmering water was perfect for relaxing after a long day of exploring, and the surrounding lounge chairs made for the perfect spot to soak up the sun. We spent countless hours by the pools. This is a hidden Gem.</p>
+    <div class="why"><strong>Why</strong> Direct, group-sized, and high-energy. Good top-of-listing quote for Villa A.</div>
+  </div>
+
+  <div class="review">
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Jun 2, 2025</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">Cannot stress enough how amazing this villa was. Probably the best three day stretch of our lives.</p>
+    <p class="body-text"><strong>Cannot stress enough how amazing this villa was. Probably the best three day stretch of our lives.</strong></p>
+    <p class="body-text">Everything is so well maintained and has what we needed. Check in and the beds were also great. Thank you again for the greatest vibes we could ask for.</p>
+    <div class="why"><strong>Why</strong> Superlative without sounding fake. "Best three days of our lives" is rare and quotable.</div>
+  </div>
+
+  <div class="review">
+    <div class="meta">
+      <span class="property">Villa C · Florentine</span>
+      <span class="date">Apr 7, 2026</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">This is truly a hidden gem — great location, centrally located 15-20mins from major New Orleans attractions.</p>
+    <p class="body-text"><strong>This is truly a hidden gem — great location, centrally located 15-20mins from major New Orleans attractions.</strong> The rental is idea for large groups and families in every capacity. The photos truly capture the essence of the rental. I appreciate the bulk of the rooms had private bathrooms and there was a large table to seat SEVENTEEN. <strong>Above all excellent hospitality and communication.</strong></p>
+    <div class="why"><strong>Why</strong> "Hidden gem" framing + location reassurance in one quote. The 17-seat dining table detail signals genuine large-group capacity.</div>
+  </div>
+</section>
+
+<section>
+  <h2>The Credibility Reviews</h2>
+  <p class="section-intro">Mostly-glowing 5-star reviews that mention a real drawback. Counterintuitively the most persuasive — they prove the rest aren't fake.</p>
+
+  <div class="review">
+    <div class="meta">
+      <span class="property">Villa A · Herald</span>
+      <span class="date">Mar 24, 2026 · joint bach/bachelorette, 23 guests</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">If you have a large group and want to stay somewhere comfortable and luxurious, this is the spot! We would book here again in a heartbeat.</p>
+    <p class="body-text">My fiancée and I chose CastleDay to house 23 guests for our joint bachelor/bachelorette party in New Orleans. Villa A was perfect, clearly designed for events with lots of guests. It was easy to get in and out of, and exceptionally clean. The guests really enjoyed the pool and hot tub, and we loved that there were spaces large enough to accommodate everyone. The hosts were very responsive when we had questions during our stay. They were also flexible about our checkout time, and let us leave our luggage at the Airbnb both before check in and after checkout.</p>
+    <p class="body-text">There is a train nearby which was a bit loud during the night, but not a huge deal (some guests woke up, some didn't). The neighborhood has some bars/restaurants that you can walk to — we loved brunch at Elizabeth's, and drinks at Bacchanal and Parleaux. <strong>If you have a large group and want to stay somewhere comfortable and luxurious, this is the spot! We would book here again in a heartbeat.</strong></p>
+    <div class="why"><strong>Why it works</strong> Honest about the train + names actual nearby spots (Elizabeth's, Bacchanal, Parleaux). The "some woke up, some didn't" calibration is the kind of detail that builds trust.</div>
+    <div class="tags"><span class="tag">honest</span><span class="tag">names local spots</span><span class="tag">walkable</span></div>
+  </div>
+
+  <div class="review">
+    <div class="meta">
+      <span class="property">Villa B · Cocodrie</span>
+      <span class="date">Oct 19, 2025</span>
+      <span class="stars">★★★★★</span>
+    </div>
+    <p class="pullquote">The compound is very secure and the fencing gives the sense of being in your own oasis.</p>
+    <p class="body-text">The home is new and beautiful! The outdoor space and an expansive and the pool and hot tub were wonderful! We loved the home, were very comfortable and found it stocked with some essentials that we appreciated. The neighborhood is rather run down. We would not walk in the area to explore. <strong>However the compound is very secure and the fencing gives the sense of being in your own oasis.</strong> We had one minor issue but it was addressed immediately. The host is very responsive. We had a great time!</p>
+    <div class="why"><strong>Why it works</strong> Tackles the neighborhood question head-on and answers it with the security/fencing solution. Read by a skeptical buyer, this is more persuasive than any pure-praise review.</div>
+    <div class="tags"><span class="tag">neighborhood objection</span><span class="tag">honest</span><span class="tag">secure</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Source: 99 Guesty reviews across CastleDay Villas A (Herald), B (Cocodrie), and C (Florentine). Pulled May 12, 2026.
+</footer>
+
+</body>
+</html>
